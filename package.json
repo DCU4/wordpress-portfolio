@@ -1,0 +1,44 @@
+{
+  "name": "portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Packages for Portfolio",
+  "main": "gulpfile.js",
+  "scripts": {
+    "dev": "vite build --watch",
+    "build": "vite build --emptyDirOut",
+    "preview": "vite preview"
+  },
+  "author": "REQ",
+  "license": "ISC",
+  "devDependencies": {
+    "del": "3.0.0",
+    "gulp": "4.0.0",
+    "gulp-autoprefixer": "6.0.0",
+    "gulp-concat": "2.6.1",
+    "gulp-cssnano": "2.1.3",
+    "gulp-flatmap": "1.0.2",
+    "gulp-header": "2.0.5",
+    "gulp-imagemin": "^6.0.0",
+    "gulp-jshint": "2.1.0",
+    "gulp-optimize-js": "1.1.0",
+    "gulp-rename": "1.4.0",
+    "gulp-sass": "^5.1.0",
+    "gulp-svgmin": "2.1.0",
+    "gulp-uglify": "^3.0.2",
+    "jshint": "2.9.6",
+    "jshint-stylish": "2.2.1",
+    "lazypipe": "1.0.1"
+  },
+  "browserslist": [
+    "last 2 versions",
+    "> 2%"
+  ],
+  "dependencies": {
+    "@babel/preset-env": "^7.18.6",
+    "babel-preset-es2015": "^6.24.1",
+    "gulp-babel": "^8.0.0",
+    "sass-embedded": "^1.83.4",
+    "vite": "^6.0.11"
+  }
+}

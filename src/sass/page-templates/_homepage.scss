@@ -1,0 +1,11 @@
+@use '../config/' as *;
+
+.home {
+  h1 {
+    @extend %hidden;
+  }
+
+  .live {
+    display: none !important;
+  }
+}

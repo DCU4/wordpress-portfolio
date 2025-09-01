@@ -1,0 +1,233 @@
+// @use '../config' as *;
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// =============================
+// Fonts
+// =============================
+
+
+%primary-font {
+  font-family: 'Oceanwide', serif;
+}
+
+%secondary-font {
+  font-family: 'Manrope', serif;
+}
+
+%type {
+  font-family: monospace;
+}
+
+// =============================
+// Helpers
+// =============================
+
+
+
+// =============================
+// Visibility
+// =============================
+
+%hidden {
+  position: absolute;
+  margin: -1px;
+  padding: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  
+  border: 0;
+}
+
+%hide-text {
+  padding: 0;
+  overflow: hidden;
+  
+  text-indent: 200%;
+  white-space: nowrap;
+}
+
+%shown {
+  position: static;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: inherit;
+  
+  border: inherit;
+}
+
+// =============================
+// Elements
+// =============================
+
+%list-block {
+  display: block;
+  margin: 0;
+  padding: 0;
+  
+  list-style: none none;
+
+  li {
+    display: block;
+    margin: 0;
+    padding: 0;
+    
+    list-style: none none;
+  }
+}
+
+%button {
+  @extend %secondary-font;
+  @include font-size(16);
+  display: inline-block;
+  margin: 0;
+  padding: 20px 40px;
+  text-decoration: none;
+  // padding: 12px 26px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .4s ease;
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+%button-primary {
+  @extend %button;
+  background: none $bright-blue;
+  border: 2px solid $bright-blue;
+  color: $white;
+  &:hover {
+    background-color: $white;
+    color: $dark-blue;
+  }
+}
+
+%button-secondary {
+  @extend %button;
+  background: none transparent;
+  border: 2px solid $white;
+  color: $white;
+  &:hover {
+    background-color: $white;
+    color: $dark-blue;
+  }
+}
+
+%button-primary-ghost {
+  @extend %button;
+  background: none transparent;
+  border: 2px solid $bright-blue;
+  color: $bright-blue;
+  &:hover {
+    background-color: $bright-blue;
+    color: $white;
+  }
+}
+
+%default-tag {
+  background-color: $blue;
+  @extend %secondary-font;
+  color: $white;
+  @include font-size(14);
+  display: inline-block;
+  border-radius: 50px;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 7px 14px;
+  transition: background-color .4s ease;
+}
+
+%active-tag {
+  @extend %default-tag;
+  background-color: $purple-blue;
+  padding-left: 30px;
+  position: relative;
+  z-index: 1;
+  &:hover {
+    background-color: $purple-blue;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 12px;
+    z-index: 2;
+    transform: translateY(-50%) rotate(0);
+    @include background-image('check-white.svg');
+    width: 8px;
+    height: 8px;
+  }
+}
+
+%outline-tag {
+  @extend %default-tag;
+  border: 1px solid $white;
+  &:hover {
+    background-color: $white;
+  }
+}
+
+%live-tag {
+  @extend %default-tag;
+  border: 2px solid $bright-blue;
+  color: $bright-blue !important;
+  text-transform: uppercase;
+  padding: 5px 10px 5px 20px;
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    background-color: $bright-blue;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+  }
+}
+
+%small-tag {
+  @extend %default-tag;
+  @extend %secondary-font;
+  @include font-size(14);
+  text-transform: uppercase;
+  background-color: rgba(255,255,255,0.10);
+}
+
+%embed-video {
+  position: relative;
+  overflow: hidden;
+
+  padding: 30px 0 56.25%;
+  height: 0;
+
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+  }
+}
+
+%absolute-centered {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

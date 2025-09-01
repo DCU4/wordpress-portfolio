@@ -1,0 +1,39 @@
+/* Menu over video */
+header.site-header nav ul.menu:not(.sub-menu) li.menu-item-has-children:hover ul.sub-menu {
+  z-index: 999999 !important;
+}
+
+/* JW Live player */
+.home .jw-related-shelf, .home .jw-related-more {
+	display: none!important;
+}
+
+/* gravity Forms - RH */
+.gform_wrapper .gform_confirmation_message h1 {
+	text-transform: none !important;
+}
+
+.gform_wrapper .gform-field-label--type-inline {
+	display: inline;
+}
+.gform_wrapper .gform_validation_container {
+    display: none;
+}
+.gform_wrapper .gform_button {
+  width: auto !important;
+	margin-top: 10px;
+	margin-bottom: 40px;
+}
+
+.gform_wrapper  .gchoice {
+	margin-bottom: 7px;
+}
+
+.gform_wrapper .gform-theme-button--secondary {
+	margin-left: 20px;
+}
+
+/* override Manrope font */
+footer .utility-footer-menu-wrapper nav.navigation ul a, p, legend, label, select, .default-tag, .small-tag, .cat-date, .small-pill-navy, .live-tag, .live a, .outline-tag, .video-grid-block .filter-wrapper fieldset input:checked + label, .active-tag, .gform_wrapper .gform_button, .button-primary-ghost, .button-secondary, button:not(.question), [type="button"], [type="reset"], [type="submit"], .button-primary {
+  font-family: Oceanwide,sans-serif !important;
+} 

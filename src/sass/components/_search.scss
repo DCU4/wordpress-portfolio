@@ -1,0 +1,125 @@
+@use '../config' as *;
+
+// header search bar
+.search-bar {
+  padding-left: 2rem;
+  @include less-than($md) {
+    padding-left: 0;
+  }
+  form {
+    @include less-than($md) {
+      position: absolute;
+      top: 100px;
+      left: 0;
+      width: 100%;
+      opacity: 0;
+      z-index: -1;
+      padding: 1rem;
+      background: $blue;
+      transition: all 0.4s ease;
+      &.open {
+        opacity: 1;
+        z-index: 20;
+      }
+    }
+
+    #close-search {
+      display: none;
+      @include less-than($md) {
+        display: block;
+      }
+    }
+
+    input {
+      @include font-size(16);
+      border: 2px solid $blue;
+      border-radius: 50px;
+      background-color: transparent;
+      color: $white;
+      @include background-image('search-blue.svg');
+      background-position: 92%;
+      background-size: 25px;
+      margin-bottom: 0;
+
+
+      @include less-than($md) {
+        border-color: $white;
+      }
+
+      &:focus-visible,
+      &:active {
+        border-color: $white;
+      }
+
+      @include less-than($md) {
+        width: 90%;
+        margin-left: auto;
+        @include background-image('search-white.svg');
+        background-position: 95%;
+
+        &::placeholder {
+          color: transparent;
+        }
+      }
+    }
+
+    .past-search-results {
+      display: none;
+      @include less-than($md) {
+        display: block;
+      }
+      .flex p {
+        font-weight: 600;
+      }
+
+      #clear-recent-search {
+        border: none;
+        text-decoration: underline;
+        color: $bright-blue;
+      }
+    }
+  }
+
+  #mobile-open-search {
+    display: none;
+    appearance: none;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    position: relative;
+
+    @include less-than($md) {
+      display: block;
+      padding: 0;
+    }
+  }
+}
+
+// search results
+
+.search-results {
+  h1 {
+    text-align: center;
+  }
+
+  .search-post {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    gap: 2rem;
+    border-bottom: 2px solid $blue;
+    @include less-than($md) {
+      flex-direction: column;
+    }
+    .image-wrapper {
+      background-color: $blue;
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      img {
+        margin: auto;
+      }
+    }
+  }
+}

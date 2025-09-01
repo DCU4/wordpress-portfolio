@@ -1,0 +1,280 @@
+@use '../config' as *;
+
+// =============================
+// Visibility
+// =============================
+
+.visually-hidden {
+  @extend %hidden;
+}
+
+.hide-text {
+  @extend %hide-text;
+}
+
+.visually-shown {
+  @extend %shown;
+}
+
+.lazy-loaded {
+  opacity: 1;
+
+  transition: opacity 500ms;
+  transition-delay: 0;
+}
+
+// =============================
+// Elements
+// =============================
+
+.list-block {
+  @extend %list-block;
+}
+
+.button-primary {
+  @extend %button-primary;
+}
+
+.button-primary-ghost {
+  @extend %button-primary-ghost;
+}
+
+.button-secondary {
+  @extend %button-secondary;
+}
+
+.default-tag {
+  @extend %default-tag;
+}
+
+.active-tag {
+  @extend %active-tag;
+}
+
+.outline-tag {
+  @extend %outline-tag;
+}
+
+.small-tag {
+  @extend %small-tag;
+}
+
+.live-tag {
+  @extend %live-tag;
+}
+
+.live {
+  a {
+    @extend %live-tag;
+    background-color: transparent;
+  }
+}
+
+.embed-video {
+  @extend %embed-video;
+}
+
+.cat-date {
+  color: $white;
+  @include font-size(14);
+  @extend %small-tag;
+  margin: 0 0 1rem;
+  padding-bottom: 3px;
+  span {
+    &:nth-child(2) {
+      padding: 0 0.25rem;
+    }
+    &:last-child {
+      font-weight: 300;
+      text-transform: none;
+    }
+  }
+}
+
+.small-pill-navy {
+  @include font-size(14);
+  @extend %small-tag;
+  background-color: rgba($blue, 0.33);
+  color: $blue;
+  margin: 0 0 1rem;
+}
+
+button.share-wrapper {
+  position: relative;
+  &:hover {
+    .share-section {
+      opacity: 1;
+      z-index: 10;
+      visibility: visible;
+    }
+  }
+  .share-section {
+    background-color: $blue;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    position: absolute;
+    top: 4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    z-index: -1;
+    visibility: hidden;
+    transition: all 0.4s ease;
+
+    &.open {
+      opacity: 1;
+      z-index: 10;
+      visibility: visible;
+    }
+
+    a {
+      position: relative;
+      span {
+        @extend %hidden;
+        position: absolute;
+        background-color: $white;
+        padding: 10px;
+        text-transform: uppercase;
+        color: $darker-blue;
+        transition: all 0.4s ease;
+        &.copied {
+          padding: 10px;
+          position: absolute;
+          @extend %shown;
+        }
+      }
+    }
+  }
+}
+
+// =============================
+// Basic
+// =============================
+
+.flex {
+  display: flex;
+  gap: 1rem;
+
+  &.jcc {
+    justify-content: center;
+  }
+
+  &.jcsb {
+    justify-content: space-between;
+  }
+
+  &.jcfe {
+    justify-content: flex-end;
+  }
+
+  &.aic {
+    align-items: center;
+  }
+
+  &.fdrr {
+    flex-direction: row-reverse;
+  }
+}
+
+
+.grid-container {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(var(--grid-cols-mobile, 1), 1fr);
+}
+
+@media (min-width: $md) {
+  .grid-container {
+    grid-template-columns: repeat(var(--grid-cols-tablet), 1fr);
+  }
+}
+
+@media (min-width: $lg) {
+  .grid-container {
+    grid-template-columns: repeat(var(--grid-cols-desktop), 1fr);
+  }
+}
+
+/* Grid column variants with tablet support */
+.cols-1-1-1 {
+  --grid-cols-mobile: 1;
+  --grid-cols-tablet: 1;
+  --grid-cols-desktop: 1;
+}
+
+.cols-1-2-2 {
+  --grid-cols-mobile: 1;
+  --grid-cols-tablet: 2;
+  --grid-cols-desktop: 2;
+}
+
+.cols-1-2-3 {
+  --grid-cols-mobile: 1;
+  --grid-cols-tablet: 2;
+  --grid-cols-desktop: 3;
+}
+
+.cols-1-2-4 {
+  --grid-cols-mobile: 1;
+  --grid-cols-tablet: 2;
+  --grid-cols-desktop: 4;
+}
+
+.cols-2-3-4 {
+  --grid-cols-mobile: 2;
+  --grid-cols-tablet: 3;
+  --grid-cols-desktop: 4;
+}
+
+.cols-2-3-6 {
+  --grid-cols-mobile: 2;
+  --grid-cols-tablet: 3;
+  --grid-cols-desktop: 6;
+}
+
+
+
+// =============================
+// animations
+// =============================
+
+.animate-this-in {
+  opacity: 0;
+  &.animated {
+    animation: fade-in 0.6s ease forwards;
+  }
+}
+
+.animate-this-up {
+  opacity: 0;
+  &.animated {
+    animation: fade-in-up 0.6s ease forwards;
+  }
+  .animate-this-up.animated {
+    animation-delay: 0.3s;
+  }
+}
+
+.animate-this-left {
+  opacity: 0;
+  &.animated {
+    animation: fade-in-left 0.6s ease forwards;
+  }
+}
+
+.animate-this-right {
+  opacity: 0;
+  &.animated {
+    animation: fade-in-right 0.6s ease forwards;
+  }
+}
+
+.animate-this-down {
+  opacity: 0;
+  &.animated {
+    animation: fade-in-down 0.6s ease forwards;
+  }
+}

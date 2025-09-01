@@ -1,0 +1,55 @@
+@use '../../config/' as *;
+
+div.block-featured-media-and-text {
+  padding: 4rem 0;
+
+  // &.left {
+  //   flex-direction: row-reverse;
+  //   @include less-than($md) {
+  //     flex-direction: column;
+  //   }
+  // }
+
+  // &.right {
+  //   flex-direction: row;
+  //   @include less-than($md) {
+  //     flex-direction: column;
+  //   }
+  // }
+
+  .flex {
+    gap: 4rem;
+    @include less-than($md) {
+      flex-direction: column-reverse;
+      gap: 2rem;
+    }
+  }
+
+  .text,
+  .image-wrapper {
+    width: 50%;
+
+    @include less-than($md) {
+      width: 100%;
+    }
+  }
+
+  .text {
+    p:not(.cat-date) {
+      @include font-size(18);
+    }
+    a.button-secondary {
+      margin-top: 1rem;
+    }
+  }
+
+  .image-wrapper {
+    overflow: hidden;
+    border-radius: 15px;
+
+    img {
+      width: 100%;
+      display: block;
+    }
+  }
+}

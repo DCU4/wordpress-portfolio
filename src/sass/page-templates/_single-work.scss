@@ -1,0 +1,10 @@
+@use '../config/' as *;
+
+.single-work {
+  .single-work-content {
+  
+    img {
+      max-width: 300px;
+    }
+  }
+}

@@ -1,0 +1,98 @@
+@use '../../config/' as *;
+
+.block-faq {
+  > .flex {
+    gap: 4rem;
+    align-items: flex-start;
+    @include less-than($md) {
+      flex-direction: column;
+      gap: 0rem;
+    }
+  }
+
+  h2.header-label {
+    flex: 1;
+  }
+
+  .faq-wrapper {
+    flex: 2;
+    margin-top: 1rem;
+    @include less-than($md) {
+      flex: 1;
+    }
+    dl {
+      border-bottom: 2px solid $gray;
+      margin-bottom: 2rem;
+    }
+
+    button.question {
+      @extend %primary-font;
+      @include font-size(24);
+      font-weight: 400;
+      background-color: transparent;
+      border: none;
+      color: $white;
+      display: block;
+      appearance: unset;
+      padding: 0 0 1.5rem 3rem;
+      white-space: unset;
+      text-transform: none;
+      border-radius: 0;
+      width: 100%;
+      text-align: left;
+      position: relative;
+      line-height: 1.4;
+      &::before {
+        content: '';
+        position: absolute;
+        top: 13px;
+        left: 0;
+        background-color: $purple;
+        width: 30px;
+        height: 4px;
+        border-radius: 5px;
+      }
+      &::after {
+        content: '';
+        position: absolute;
+        top: 13px;
+        left: 0;
+        background-color: $purple;
+        width: 30px;
+        height: 4px;
+        border-radius: 5px;
+        transform: rotate(90deg);
+        transition: all 0.3s ease;
+      }
+
+      &.open {
+        color: $blue;
+
+        &::after {
+          transform: rotate(0deg);
+        }
+      }
+    }
+
+    .answer {
+      display: none;
+      width: 85%;
+      margin: 0 auto;
+      @include less-than($lg) {
+        width: 100%;
+      }
+
+      p {
+        &:first-of-type {
+          margin-top: 0;
+        }
+      }
+    }
+  }
+}
+
+body.page-template-page-light-theme{
+  .block-faq .faq-wrapper button.question {
+    color: $dark-blue;
+  }
+}

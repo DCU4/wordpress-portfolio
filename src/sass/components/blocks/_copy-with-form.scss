@@ -1,0 +1,49 @@
+.block-copy-with-form {
+  padding: 4em;
+  border: 2px solid $dark-blue;
+  display: flex;
+  gap: 8em;
+  margin: 4em auto;
+  @include less-than($lg) {
+    flex-wrap: wrap;
+    padding: 2em;
+    gap: 2em;
+  }
+
+  @include less-than($md) {
+    gap: 0;
+  }
+
+  .copy-wrapper {
+    width: 40%;
+    @include less-than($lg) {
+      width: 100%;
+    }
+
+    h2:not(.header-label) {
+      margin: 0.5em 0;
+    }
+  }
+
+  .form-wrapper {
+    width: 60%;
+    @include less-than($lg) {
+      width: 100%;
+    }
+
+    .gform_wrapper {
+      padding: 0;
+      @include less-than($md) {
+        width: 100%;
+      }
+
+      ul li.gfield {
+        margin: 0;
+      }
+
+      .gform_footer {
+        margin-top: 2em;
+      }
+    }
+  }
+}

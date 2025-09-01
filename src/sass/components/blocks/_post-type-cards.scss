@@ -1,0 +1,63 @@
+.block-post-type-cards {
+  .copy-wrapper {
+    width: 75%;
+
+    @include less-than($md) {
+      width: 100%;
+    }
+
+    >p {
+      @include font-size(42);
+    }
+  }
+
+  .post-type-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px 20px;
+
+    @include less-than($lg) {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @include less-than($md) {
+      grid-template-columns: 1fr;
+    }
+
+
+    .single-post {
+      a {
+        color: $dark-blue;
+        text-decoration: none;
+        transition: color .3s ease;
+
+        &:hover {
+          color: $blue;
+
+          .image-wrapper img {
+            transform: scale(1.1);
+          }
+        }
+
+        h3 {
+          @include font-size(28);
+          font-weight: 400;
+          margin: 0.5em 0 0;
+        }
+
+        .image-wrapper {
+          overflow: hidden;
+
+          img {
+            display: block;
+            background-color: $dark-blue;
+            transform: scale(1);
+            transition: transform .3s ease;
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

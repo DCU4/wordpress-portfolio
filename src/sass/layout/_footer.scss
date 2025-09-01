@@ -1,0 +1,125 @@
+// @use '../abstracts' as *;
+@use "../config" as *;
+
+// =============================
+// Footer
+// =============================
+
+footer {
+  // background-color: $darker-blue;
+  padding: 0 0 2rem;
+  margin: 4rem 0 0;
+
+  nav {
+    ul {
+      @extend %list-block;
+    }
+  }
+
+  .footer-menu-wrapper {
+    margin-bottom: 1rem;
+    padding-top: 2rem;
+    border-top: 4px solid $bright-blue;
+
+    nav.navigation {
+      ul {
+        display: flex;
+        gap: 2rem;
+        align-items: center;
+        justify-content: space-between;
+        @include less-than($md) {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        li {
+          a {
+            @include font-size(20);
+            font-weight: 600;
+            transition: color 0.3s ease;
+            &:hover {
+              color: $bright-blue;
+            }
+          }
+        }
+      }
+    }
+
+    p {
+      line-height: 1.2;
+      margin: 1rem 0;
+      font-weight: 300;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+  }
+
+  .utility-footer-menu-wrapper {
+    padding: 1rem 0 0;
+    color: rgba($white, 0.5);
+    text-transform: uppercase;
+    @include font-size(14);
+    @include less-than($md) {
+      display: block; 
+    }
+    .footer-logo-wrapper {
+      max-width: 200px;
+    }
+
+    nav.navigation {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      @include less-than($md) {
+        display: block;
+        margin: 1rem 0;
+      }
+
+      ul {
+        display: flex;
+        gap: 1rem;
+        @extend %list-block;
+        li {
+          line-height: 1;
+        }
+
+        a {
+          @extend %secondary-font;
+          font-weight: 500;
+          color: $dark-blue;
+          text-transform: uppercase;
+          text-decoration: none;
+          &:first-of-type {
+            text-transform: uppercase;
+          }
+        }
+      }
+    }
+
+    .social-media {
+      margin-left: auto;
+      @include less-than($md) {
+        margin-left: 0;
+      }
+      .social-icons {
+        flex: 1;
+      }
+
+      > .flex {
+        @include less-than($md) {
+          flex-direction: column-reverse;
+          align-items: flex-start;
+        }
+      }
+
+      h4 {
+        flex: 1;
+        // color: $white;
+        text-transform: none;
+        margin: 0;
+      }
+    }
+  }
+}

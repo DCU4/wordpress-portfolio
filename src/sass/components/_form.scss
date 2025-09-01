@@ -1,0 +1,34 @@
+@use '../config/' as *;
+
+.gform_wrapper {
+  .gform-grid-row {
+    display: flex;
+    gap: 1rem;
+    @include less-than($md) {
+      flex-direction: column;
+    }
+    >.gform-grid-col {
+      flex: 1;
+    }
+  }
+
+  .gfield_required {
+    &::after {
+      content: '*';
+      color: red;
+
+    }
+    .gfield_required_text {
+      @extend %hidden;
+    }
+  }
+
+  .gform_button {
+    @extend %button-primary-ghost;
+    width: 100%;
+    // color: $white;
+    // &:hover {
+    //   color: $dark-blue;
+    // }
+  }
+}

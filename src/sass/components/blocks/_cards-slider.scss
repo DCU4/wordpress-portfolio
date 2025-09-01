@@ -1,0 +1,117 @@
+.block-cards-slider {
+  padding: 4em 0 4em 7%;
+  @include less-than($md) {
+    padding: 2em 2em 2em;
+  }
+  .copy-wrapper {
+    width: 60%;
+    @include less-than($md) {
+      width: 100%;
+    }
+  }
+
+  .cards-wrapper {
+    padding: 3em 0;
+    @include less-than($md) {
+      padding: 3em 0 5em;
+    }
+
+    .slick-slide {
+      margin: 0 1em;
+    }
+
+    .slick-list {
+      margin: 0 -1em;
+    }
+
+    .slick-arrow {
+      top: -80px;
+      @include less-than($md) {
+        top: auto;
+        bottom: 20px;
+      }
+      
+      &.slick-prev {
+        right: 150px;
+        @include less-than($md) {
+          right: auto;
+          left: 30%;
+        }
+      }
+
+      &.slick-next {
+        right: 70px;
+        @include less-than($md) {
+          right: auto;
+          left: 60%;
+        }
+      }
+    }
+
+    .single-card {
+      &:hover {
+        a {
+          color: $blue;
+
+          &::after {
+            transform: translate(20px, -50%);
+            // background-image: url('/wp-content/themes/portfolio/dist/img/arrow-right-blue.svg');
+          }
+        }
+
+        .image-wrapper img {
+          transform: scale(1.1);
+        }
+      }
+
+      a.image-wrapper {
+        display: block;
+        overflow: hidden;
+        text-decoration: none;
+
+        img {
+          display: block;
+          width: 100%;
+          transform: scale(1);
+          transition: transform .4s ease;
+          // @include less-than($md) {
+          //   width: 90%;
+          // }
+        }
+      }
+
+
+      >p {
+        margin: 0;
+        padding-top: .5em;
+
+        >a {
+          position: relative;
+          color: $dark-blue;
+          text-decoration: none;
+          transition: color .4s ease;
+          @include font-size(28);
+
+          @include less-than($md) {
+            @include font-size(20);
+          }
+
+          &::after {
+            content: '';
+            // @include background-image('arrow-right-dark-blue.svg');
+            position: absolute;
+            top: 50%;
+            right: -1.25em;
+            transform: translate(10px, -50%);
+            width: 22px;
+            height: 18px;
+            transition: all .4s ease;
+            @include less-than($md) {
+              right: -1em;
+            }
+          }
+        }
+      }
+    }
+  }
+}

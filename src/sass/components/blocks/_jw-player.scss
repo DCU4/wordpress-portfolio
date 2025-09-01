@@ -1,0 +1,109 @@
+@use "../../config" as *;
+
+.jw-player {
+  margin: 2rem 0;
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+
+  // &:has(.jw-state-playing) {
+  //   .blocker {
+  //     opacity: 1;
+  //     z-index: 20;
+  //   }
+  // }
+
+  .video-player {
+    background-color: $darker-blue;
+    position: relative;
+    z-index: 1;
+    transition: all .5s ease;
+    &:has(.fallback-img) {
+      text-align: center;
+      height: 675px;
+    }
+    .fallback-img {
+      max-width: 50%;
+      margin: 0 auto;
+      padding: 4rem 0 0;
+    }
+
+    >p {
+      text-align: center;
+    }
+
+    &:has(.live-feed-wrapper) {
+      height: auto;
+      .image-wrapper {
+        display: none;
+        & + p {
+          display: none;
+        }
+      }
+    }
+
+    // jwplayer has loaded
+    &:has(.jwplayer) {
+      & + svg {
+        opacity: 1;
+        transition: all 0.3s ease;
+      }
+
+      // &:has(.js-state-error),
+      &:has(.jw-state-playing) {
+        z-index: 21;
+        & + svg {
+          opacity: 0;
+        }
+      }
+    }
+
+    .jw-controls {
+      .jw-display-icon-display {
+        opacity: 0;
+      }
+    }
+  }
+
+  svg#play-btn {
+    // pointer-events: none;
+    cursor: pointer;
+    @extend %absolute-centered;
+    z-index: 10;
+    border-radius: 50%;
+    transition: all 0.4s ease;
+    &:hover {
+      background-color: $bright-blue;
+      path {
+        fill: $white;
+      }
+    }
+    path {
+      transition: all 0.4s ease;
+
+    }
+  }
+
+  .blocker {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0,0,0,1);
+    z-index: -1;
+    opacity: 0;
+    transition: all .5s ease;
+    &::before {
+      content: '';
+      @include background-image('close.svg');
+      background-size: contain;
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+  }
+}

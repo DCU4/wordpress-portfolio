@@ -1,0 +1,112 @@
+.block-standout-message {
+  padding: 4em 0;
+  @include less-than($md) {
+    padding: 2em 0;
+  }
+
+  .message-copy {
+    margin: 2em 0;
+
+    &.large p:not(.author) {
+      @include font-size(299);
+      line-height: 240px;
+
+      @include less-than($lg) {
+        @include font-size(112);
+        line-height: 100px;
+      }
+
+      @include less-than($md) {
+        @include font-size(84);
+        line-height: 70px;
+      }
+
+      @include greater-than(2065px) {
+        @include font-size(480);
+        line-height: 400px;
+      }
+    }
+
+    &.small p:not(.author) {
+      @include font-size(108);
+      line-height: 96px;
+
+      @include less-than($lg) {
+        @include font-size(70);
+        line-height: 60px;
+      }
+
+      @include less-than($md) {
+        @include font-size(50);
+        line-height: 50px;
+      }
+    }
+
+    &.quote {
+      width: 80%;
+      margin: 2em auto 0;
+
+      @include less-than($lg) {
+        width: 90%;
+        margin: 1em auto 0;
+      }
+
+      p {
+        text-indent: -30px;
+
+        @include less-than($lg) {
+          text-indent: -20px;
+        }
+
+        @include less-than($md) {
+          text-indent: -12px;
+        }
+      }
+    }
+
+    p:not(.author) {
+      margin: 0;
+      text-transform: uppercase;
+      @extend %primary-font;
+      letter-spacing: 0.05em;
+
+      strong {
+        color: $blue;
+        font-weight: 500;
+      }
+    }
+
+    p.author {
+      padding-left: 2em;
+    }
+  }
+
+  .additional-copy {
+    width: 60%;
+    margin-left: auto;
+
+    @include less-than($lg) {
+      width: 100%;
+    }
+
+    &.large p {
+      @include font-size(42);
+      line-height: 56px;
+
+      @include less-than($lg) {
+        @include font-size(28);
+        line-height: 1.5;
+      }
+    }
+
+    &.small p {
+      @include font-size(22);
+      line-height: 34px;
+
+      @include less-than($lg) {
+        @include font-size(18);
+        line-height: 20px;
+      }
+    }
+  }
+}

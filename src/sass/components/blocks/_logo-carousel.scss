@@ -1,0 +1,55 @@
+.block-logo-carousel {
+  margin-right: auto;
+  margin-left: auto;
+  width: 80%;
+  padding: 4em 0;
+
+  @include less-than($md) {
+    padding: 4em 0 8em;
+  }
+
+  h2 {
+    padding-right: 2em;
+    @include less-than($md) {
+      padding-right: 0;
+    }
+  }
+
+  .slick-track {
+    display: flex;
+    gap: 2em;
+  }
+
+  .single-logo {
+    display: flex;
+    height: auto;
+    align-items: center;
+    img {
+      max-width: 120px;
+      margin: 0 auto;
+      @include greater-than($xl) {
+        max-width: 180px;
+      }
+    }
+  }
+
+  .slick-slider .slick-arrow {
+    @include less-than($md) {
+      top: auto;
+      bottom: -70px;
+    }
+
+    &.slick-prev {
+      @include less-than($md) {
+        left: 30%;
+      }
+    }
+
+    &.slick-next {
+      @include less-than($md) {
+        right: 30%;
+      }
+    }
+  }
+
+}

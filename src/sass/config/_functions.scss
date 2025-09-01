@@ -1,0 +1,8 @@
+
+// =============================
+// Assets
+// =============================
+
+@function image($filename) {
+  @return url('/wp-content/themes/portfolio/src/img/' + $filename);
+}

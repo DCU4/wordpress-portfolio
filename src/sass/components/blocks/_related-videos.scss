@@ -1,0 +1,15 @@
+@use '../../config/' as *;
+
+.related-videos {
+  background-color: $darker-blue;
+  color: $white;
+  padding: 4rem 0;
+  .related-videos-posts {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    @include less-than($md) {
+      grid-template-columns: 1fr;
+    }
+  }
+}

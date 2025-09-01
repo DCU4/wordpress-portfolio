@@ -1,0 +1,97 @@
+.block-hero {
+  position: relative;
+  background: linear-gradient(180deg, $dark-blue 9.5%, #003396 100%);
+  display: flex;
+
+  @include less-than($md) {
+    flex-direction: column;
+  }
+
+  .image-wrapper,
+  .hero-copy-wrapper {
+    width: 50%;
+
+    @include less-than($md) {
+      width: 100%;
+    }
+  }
+
+  .image-wrapper {
+    img {
+      object-fit: cover;
+      height: 100%;
+
+      @include less-than($md) {
+        height: 100vh;
+      }
+    }
+  }
+
+  .hero-copy-wrapper {
+    padding: 4em;
+    color: $white;
+    @include less-than($md) {
+      padding: 2em;
+    }
+
+    &.without-image {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      .hero-subtitle {
+        width: 60%;
+        @include less-than($md) {
+          width: 100%;
+        }
+      }
+    }
+
+    h1 {
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin: 0 0 .5em;
+      @include font-size(160);
+      width: 80%;
+      opacity: 0;
+      animation: fade-in-up .6s ease .2s forwards;
+      @include less-than($lg) {
+        @include font-size(90);
+        width: 100%;
+      }
+
+      @include less-than($md) {
+        @include font-size(58);
+      }
+    }
+
+    .hero-subtitle p {
+      @include font-size(42);
+      opacity: 0;
+      animation: fade-in-up .4s ease .5s forwards;
+
+      @include less-than($md) {
+        @include font-size(26);
+      }
+    }
+  }
+
+  .down-arrow {
+    cursor: pointer;
+    position: absolute;
+    bottom: 2em;
+    right: 2em;
+    border: 2px solid $white;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    z-index: 3;
+    // @include background-image('arrow-down-white.svg');
+    transition: all .4s ease;
+
+    &:hover {
+      background-color: $white;
+      // background-image: url('/wp-content/themes/portfolio/src/img/arrow-down-dark-blue.svg');
+    }
+  }
+}

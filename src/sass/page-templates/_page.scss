@@ -1,0 +1,64 @@
+@use '../config/' as *;
+
+section.header {
+  header {
+    .header-copy-wrapper {
+      padding: 2rem 0;
+      h1 {
+        text-align: center;
+        margin-bottom: 0;
+      }
+    }
+
+    .image-wrapper {
+      padding-top: 2rem;
+      img {
+        width: 100%;
+        @include less-than($md) {
+          height: 200px;
+          object-fit: cover;
+        }
+      }
+      + .header-copy-wrapper {
+        @extend %hidden;
+      }
+    }
+  }
+}
+
+.error404,
+body.page-template-page-light-theme {
+  header.site-header .header-menu-wrapper {
+    padding: 2rem 0;
+  }
+  main {
+    color: $dark-blue;
+    background-color: $white;
+    // padding-bottom: 2rem;
+
+    p:not(.cat-date),
+    a:not(.button-primary),
+    ul li,
+    ol li {
+      color: #626a74;
+    }
+
+    .header {
+      header {
+        background-color: $white;
+
+        h1 {
+          margin-top: 2rem;
+          color: $bright-blue;
+        }
+      }
+    }
+  }
+}
+
+.error404 {
+  text-align: center;
+  p {
+    margin-bottom: 2rem;
+  }
+}
